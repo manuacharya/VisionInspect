@@ -1,14 +1,14 @@
 # Project status
 
-## v0.3.0 — Classical defect detection
+## v0.4.0 — Segmentation and localization
 
-Compared three configurations on 150 normal validation captures. Selected the residual luminance and chroma detector with connected-component filtering by balanced accuracy. Thresholds and minimum region size are configurable.
+Added connected regions, bounded boxes, contour overlays, areas, lengths, affected fractions, and a four-panel inspection example. Defined empty-mask scoring and evaluated the locked detector on the held-out test split.
 
-14 pytest tests passed. Selected detector achieved 98.75% balanced accuracy, 97.5% defect recall, and 100% specificity on the synthetic validation subset. See docs/detector-validation.json.
+16 pytest tests passed. Across all 180 test captures, pixel micro IoU was 0.900, Dice 0.947, precision 0.940, and recall 0.955. No predicted regions on 30 clean captures. See docs/segmentation-test.json.
 
 ## Next milestone
 
-v0.4.0 measures segmentation and localizes predicted defects.
+v0.5.0 trains and compares defect classifiers.
 
 ## Previous milestones
 

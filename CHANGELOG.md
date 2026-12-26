@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.4.0
+
+- Added connected regions, bounded boxes, contour overlays, areas, lengths, affected fractions, and a four-panel inspection example. Defined empty-mask scoring and evaluated the locked detector on the held-out test split.
+
 ## v0.3.0
 
 - Compared three configurations on 150 normal validation captures. Selected the residual luminance and chroma detector with connected-component filtering by balanced accuracy. Thresholds and minimum region size are configurable.

@@ -1,0 +1,41 @@
+{
+  "all": {
+    "images": 180,
+    "clean_images": 30,
+    "clean_false_positives": 0,
+    "micro": {
+      "iou": 0.899865245011892,
+      "dice": 0.9472937592542353,
+      "pixel_precision": 0.9398503067802986,
+      "pixel_recall": 0.9548560546656212
+    },
+    "macro_iou": 0.8450025168092195,
+    "macro_dice": 0.8795404560097536
+  },
+  "normal_capture": {
+    "images": 150,
+    "clean_images": 18,
+    "clean_false_positives": 0,
+    "micro": {
+      "iou": 0.9288775822605805,
+      "dice": 0.9631275626854109,
+      "pixel_precision": 0.933484239134416,
+      "pixel_recall": 0.9947153138806926
+    },
+    "macro_iou": 0.8818016246326672,
+    "macro_dice": 0.9176639639986927
+  },
+  "defective": {
+    "images": 150,
+    "clean_images": 0,
+    "clean_false_positives": 0,
+    "micro": {
+      "iou": 0.899865245011892,
+      "dice": 0.9472937592542353,
+      "pixel_precision": 0.9398503067802986,
+      "pixel_recall": 0.9548560546656212
+    },
+    "macro_iou": 0.8140030201710633,
+    "macro_dice": 0.8554485472117044
+  }
+}
