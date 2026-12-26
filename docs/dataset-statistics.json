@@ -1,0 +1,80 @@
+{
+  "base_surfaces": 200,
+  "image_size": [
+    256,
+    256
+  ],
+  "images": 1200,
+  "seed": 42,
+  "splits": {
+    "test": {
+      "base_surfaces": 30,
+      "categories": {
+        "clean": 30,
+        "contamination": 30,
+        "crack": 30,
+        "discoloration": 30,
+        "pit": 30,
+        "scratch": 30
+      },
+      "images": 180,
+      "quality": {
+        "blurred": 14,
+        "normal": 150,
+        "underexposed": 16
+      },
+      "severity": {
+        "minor": 47,
+        "moderate": 47,
+        "none": 30,
+        "severe": 56
+      }
+    },
+    "train": {
+      "base_surfaces": 140,
+      "categories": {
+        "clean": 140,
+        "contamination": 140,
+        "crack": 140,
+        "discoloration": 140,
+        "pit": 140,
+        "scratch": 140
+      },
+      "images": 840,
+      "quality": {
+        "blurred": 67,
+        "normal": 700,
+        "underexposed": 73
+      },
+      "severity": {
+        "minor": 227,
+        "moderate": 244,
+        "none": 140,
+        "severe": 229
+      }
+    },
+    "validation": {
+      "base_surfaces": 30,
+      "categories": {
+        "clean": 30,
+        "contamination": 30,
+        "crack": 30,
+        "discoloration": 30,
+        "pit": 30,
+        "scratch": 30
+      },
+      "images": 180,
+      "quality": {
+        "blurred": 16,
+        "normal": 150,
+        "underexposed": 14
+      },
+      "severity": {
+        "minor": 48,
+        "moderate": 54,
+        "none": 30,
+        "severe": 48
+      }
+    }
+  }
+}

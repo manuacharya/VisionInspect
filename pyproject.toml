@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "visioninspect"
+version = "0.1.0"
+description = "CPU-friendly visual quality inspection for simulated machined metal plates."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy==2.2.6",
+    "opencv-python-headless==4.12.0.88",
+]
+
+[project.optional-dependencies]
+inspection = [
+    "pandas==2.3.3",
+    "scikit-image==0.25.2",
+    "scikit-learn==1.7.2",
+    "Pillow==11.3.0",
+    "streamlit==1.49.1",
+    "plotly==6.3.0",
+    "reportlab==4.4.4",
+]
+dev = ["pytest==8.4.2", "ruff==0.13.2"]
+
+[project.scripts]
+visioninspect-generate = "visioninspect.data:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
