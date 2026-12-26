@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.9.0
+
+- Added PDF quality reports with persisted outcomes, severity totals, actual observations, and inspection images. Added filtered dashboard export, a repeatable integration demo, and a GitHub Actions workflow.
+
 ## v0.8.0
 
 - Added quality overview, single-image inspection, bounded batch processing, and history and review pages. Added representative samples, Plotly charts, decision filters, and CSV downloads.

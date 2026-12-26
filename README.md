@@ -89,3 +89,15 @@ defect class. Multiple inspections of the same file each contribute to the total
 See the [detector comparison](docs/detector-validation.json),
 [segmentation results](docs/segmentation-test.json), and
 [classifier evaluation](docs/classifier-evaluation.json) for measured results.
+
+## Run the complete demo
+
+```bash
+python -m visioninspect.demo --output reports/demo
+```
+
+Use a new output directory. The demo regenerates the default synthetic dataset,
+trains all three classifiers, inspects three representative images, and records one
+simulated human review. It stores the model, evaluation metrics, inspection
+database, CSV, and PDF report under the requested directory. The dashboard also
+exports the filtered history as CSV and PDF.

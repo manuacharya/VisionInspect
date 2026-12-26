@@ -16,6 +16,7 @@ from visioninspect.classification import DEFAULT_MODEL, load_model
 from visioninspect.database import DEFAULT_DATABASE, HistoryFilter, InspectionStore
 from visioninspect.inspection import Inspection, Outcome, inspect
 from visioninspect.preprocessing import InvalidImage
+from visioninspect.reporting import export_pdf
 
 SAMPLES = Path(__file__).resolve().parents[2] / "docs/samples"
 FORMATS = ("png", "jpg", "jpeg", "webp")
@@ -189,7 +190,11 @@ def batch_page(store: InspectionStore) -> None:
         else:
             st.caption("No results match this decision.")
         st.download_button(
-            "Download batch CSV", csv_export(rows), "inspection-batch.csv", "text/csv"
+            "Download batch CSV",
+            csv_export(rows),
+            "inspection-batch.csv",
+            "text/csv",
+            on_click="ignore",
         )
 
 
@@ -224,7 +229,20 @@ def history_page(store: InspectionStore) -> None:
         csv_export(rows, HISTORY_COLUMNS),
         "inspection-history.csv",
         "text/csv",
+        on_click="ignore",
     )
+    report_key = tuple((row["id"], row["final_outcome"]) for row in rows)
+    if st.button("Prepare PDF report"):
+        st.session_state.quality_report = (report_key, export_pdf(store, rows))
+    report = st.session_state.get("quality_report")
+    if report and report[0] == report_key:
+        st.download_button(
+            "Download PDF report",
+            report[1],
+            "visioninspect-report.pdf",
+            "application/pdf",
+            on_click="ignore",
+        )
 
 
 def show_review(store: InspectionStore, rows: list[dict]) -> None:
