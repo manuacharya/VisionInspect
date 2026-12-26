@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.2.0
+
+- Added bounded PNG, JPEG, and WebP decoding, original RGB preservation, aspect-ratio resizing, smoothing, illumination normalization, CLAHE, and configurable capture quality checks. The assessment exposes review reasons for the decision engine.
+
 ## v0.1.0
 
 - Added the Python 3.12 project and the synthetic dataset generation command.
