@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.7.0
+
+- Added transactional SQLite inspection history, image fingerprints, localized defects, repeat inspection history, append-only manual review, UTC date and batch filters, and reconciled quality indicators.
+
 ## v0.6.0
 
 - Added PASS, FAIL, and REVIEW_REQUIRED decisions with capture quality stops, classifier margins, and configurable severity limits based on affected area, region length, and region count. Measurements use processed-image pixels.

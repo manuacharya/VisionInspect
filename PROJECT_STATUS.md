@@ -1,14 +1,14 @@
 # Project status
 
-## v0.6.0 — Quality inspection decisions
+## v0.7.0 — Persistence and quality analytics
 
-Added PASS, FAIL, and REVIEW_REQUIRED decisions with capture quality stops, classifier margins, and configurable severity limits based on affected area, region length, and region count. Measurements use processed-image pixels.
+Added transactional SQLite inspection history, image fingerprints, localized defects, repeat inspection history, append-only manual review, UTC date and batch filters, and reconciled quality indicators.
 
-20 pytest tests passed. Validation capture checks routed all 30 intentionally poor captures to review and accepted all 150 normal captures at the quality gate.
+21 pytest tests passed. Verified persistent review revisions, repeat fingerprints, filtering, and reconciliation after reopening the database.
 
 ## Next milestone
 
-v0.7.0 adds SQLite persistence, human review, and quality analytics.
+v0.8.0 adds the four-page Streamlit inspection dashboard.
 
 ## Previous milestones
 
