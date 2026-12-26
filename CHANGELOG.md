@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.6.0
+
+- Added PASS, FAIL, and REVIEW_REQUIRED decisions with capture quality stops, classifier margins, and configurable severity limits based on affected area, region length, and region count. Measurements use processed-image pixels.
+
 ## v0.5.0
 
 - Added HOG, local binary pattern, contrast, and shape features from image pixels and predicted regions. Compared logistic regression, random forest, and SVM. Serialized the validation winner as a trusted local model.

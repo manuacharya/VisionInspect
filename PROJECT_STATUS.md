@@ -1,14 +1,14 @@
 # Project status
 
-## v0.5.0 — Defect classification
+## v0.6.0 — Quality inspection decisions
 
-Added HOG, local binary pattern, contrast, and shape features from image pixels and predicted regions. Compared logistic regression, random forest, and SVM. Serialized the validation winner as a trusted local model.
+Added PASS, FAIL, and REVIEW_REQUIRED decisions with capture quality stops, classifier margins, and configurable severity limits based on affected area, region length, and region count. Measurements use processed-image pixels.
 
-17 pytest tests passed. Random forest had 0.981 validation macro F1 and 0.962 held-out test macro F1. Scratch recall was 0.808. Metrics are for normal synthetic captures and include per-class scores, confusion matrices, and timings.
+20 pytest tests passed. Validation capture checks routed all 30 intentionally poor captures to review and accepted all 150 normal captures at the quality gate.
 
 ## Next milestone
 
-v0.6.0 adds configurable inspection decisions.
+v0.7.0 adds SQLite persistence, human review, and quality analytics.
 
 ## Previous milestones
 
