@@ -1,14 +1,14 @@
 # Project status
 
-## v0.2.0 — Image preprocessing and quality assessment
+## v0.3.0 — Classical defect detection
 
-Added bounded PNG, JPEG, and WebP decoding, original RGB preservation, aspect-ratio resizing, smoothing, illumination normalization, CLAHE, and configurable capture quality checks. The assessment exposes review reasons for the decision engine.
+Compared three configurations on 150 normal validation captures. Selected the residual luminance and chroma detector with connected-component filtering by balanced accuracy. Thresholds and minimum region size are configurable.
 
-13 pytest tests passed. Ruff lint and formatting checks passed.
+14 pytest tests passed. Selected detector achieved 98.75% balanced accuracy, 97.5% defect recall, and 100% specificity on the synthetic validation subset. See docs/detector-validation.json.
 
 ## Next milestone
 
-v0.3.0 compares classical defect detectors using validation images.
+v0.4.0 measures segmentation and localizes predicted defects.
 
 ## Previous milestones
 

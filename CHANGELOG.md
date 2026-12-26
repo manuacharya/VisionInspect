@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.3.0
+
+- Compared three configurations on 150 normal validation captures. Selected the residual luminance and chroma detector with connected-component filtering by balanced accuracy. Thresholds and minimum region size are configurable.
+
 ## v0.2.0
 
 - Added bounded PNG, JPEG, and WebP decoding, original RGB preservation, aspect-ratio resizing, smoothing, illumination normalization, CLAHE, and configurable capture quality checks. The assessment exposes review reasons for the decision engine.
