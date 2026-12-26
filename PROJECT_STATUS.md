@@ -1,15 +1,20 @@
 # Project status
 
-## v0.9.0 — Reporting, integration, and CI
+## v1.0.0 — Benchmarking and release
 
-Added PDF quality reports with persisted outcomes, severity totals, actual observations, and inspection images. Added filtered dashboard export, a repeatable integration demo, and a GitHub Actions workflow.
+VisionInspect is complete for simulated visual inspection. The repository includes the
+end-to-end inspection app, SQLite history, review controls, report exports, automated
+verification, benchmark measurements, release notes, and portfolio material.
 
-23 pytest tests passed with Ruff lint, formatting, pip check, and actionlint. Headless Chrome verified all four pages, uploads, human review, CSV downloads, and the PDF download. A fresh 1,200-image demo trained all three classifiers, produced PASS, FAIL, and REVIEW_REQUIRED, and recorded a review. The exported report reconciled to two final passes and one failure.
+The release benchmark regenerated 1,200 images on the target CPU, retrained all three
+classifiers, and checked normal, noisy and lighting-shifted, unseen-texture, poor-quality,
+and defect-size cohorts. On 150 normal held-out captures, macro F1 was 0.962 and pixel
+IoU was 0.929. Unseen-texture IoU was 0.383. Batch throughput including SQLite writes
+was 10.08 images/s.
 
-## Next milestone
+Verification passed 23 pytest tests, Ruff lint and formatting, `pip check`, and
+`actionlint` on the local machine. Headless Chrome captured all four dashboard pages and
+verified uploads, inspections, human review, and CSV/PDF downloads.
 
-v1.0.0 covers formal benchmarking and release. Work stopped after v0.9.0.
-
-## Previous milestones
-
-See [CHANGELOG.md](CHANGELOG.md) for milestone history.
+[Benchmark report](benchmarks/README.md) · [Raw measurements](benchmarks/results.json) ·
+[Release notes](docs/release-v1.0.0.md) · [Changelog](CHANGELOG.md)

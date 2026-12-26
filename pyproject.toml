@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "visioninspect"
-version = "0.9.0"
+version = "1.0.0"
 description = "CPU-friendly visual quality inspection for simulated machined metal plates."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
@@ -26,6 +26,7 @@ inspection = [
     "reportlab==4.4.4",
 ]
 dev = ["pytest==8.4.2", "ruff==0.13.2"]
+capture = ["playwright==1.66.1"]
 
 [project.scripts]
 visioninspect-generate = "visioninspect.data:main"

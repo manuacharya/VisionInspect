@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.0.0
+
+- Added reproducible CPU benchmarks across original, stressed, and defect-size cohorts.
+- Recorded latency, batch throughput, memory, artifact size, and classification, segmentation,
+  detection, and decision performance.
+- Captured all four dashboard pages with browser automation and added sample originals,
+  ground-truth and predicted masks, and localized results.
+- Completed the architecture and methodology documentation, release notes, and portfolio material.
+
 ## v0.9.0
 
 - Added PDF quality reports with persisted outcomes, severity totals, actual observations, and inspection images. Added filtered dashboard export, a repeatable integration demo, and a GitHub Actions workflow.

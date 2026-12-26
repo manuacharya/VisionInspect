@@ -2,11 +2,21 @@
 
 *See Defects. Ensure Quality.*
 
-VisionInspect is a CPU-friendly visual quality inspection application for simulated machined
-metal plates. It locates and classifies visible defects and records PASS, FAIL, or
-REVIEW_REQUIRED decisions in a local inspection history.
+VisionInspect is a local, CPU-only visual inspection system for simulated machined metal plates.
+It detects and localizes scratches, cracks, pits, contamination, and discoloration. It records
+PASS, FAIL, or REVIEW_REQUIRED with reasons and gives reviewers an auditable way to resolve
+uncertain inspections.
 
-## Generate the dataset
+![VisionInspect quality overview from an actual local run](docs/screenshots/quality-overview.png)
+
+[Image inspection](docs/screenshots/image-inspection.png) ·
+[Batch inspection](docs/screenshots/batch-inspection.png) ·
+[Inspection history and review](docs/screenshots/inspection-history.png) ·
+[Originals, ground-truth masks, predicted masks, and annotations](docs/inspection-examples.png)
+
+## Run locally
+
+Use Python 3.12. The application runs without a GPU or cloud services.
 
 ```bash
 python3.12 -m venv .venv
@@ -17,87 +27,115 @@ python -m visioninspect.classification --metrics models/evaluation.json
 streamlit run src/visioninspect/dashboard.py
 ```
 
-The dashboard includes sample plates, single-image and batch inspections, outcome
-analytics, and a human review queue. The classifier defaults to
-`models/champion.joblib` and the database to `data/inspections.sqlite3`. Set
-`VISIONINSPECT_MODEL` or `VISIONINSPECT_DATABASE` to use another local path.
-Choose trusted model artifacts when configuring a model path.
+Reuse `data/synthetic` if the default dataset has already been generated. The dashboard includes
+three example plates, accepts PNG, JPEG, or WebP uploads up to 12 MiB each, and processes batches of
+up to 12 images and 48 MiB in total. The classifier defaults to `models/champion.joblib` and history to
+`data/inspections.sqlite3`. Set `VISIONINSPECT_MODEL` and `VISIONINSPECT_DATABASE` to select other local
+paths. Load model artifacts from trusted locations.
 
-```bash
-ruff check .
-ruff format --check .
-pytest
-```
-
-The default run writes 1,200 pairs of 256 × 256 PNG images and masks to
-`data/synthetic`. For a smaller run, use
-`visioninspect-generate --output data/smoke --base-surfaces 6`.
-Use a fresh output directory for each run. The same seed, settings, and software
-environment reproduce the same image and mask bytes, manifest, statistics, and preview.
-Use `--seed` to select a different dataset.
-
-## Dataset layout
-
-| File or directory | Contents |
-| --- | --- |
-| `images/` | Color PNGs and the only inputs intended for inference |
-| `masks/` | Grayscale PNGs with 255 on the simulated defect and 0 elsewhere |
-| `manifest.csv` | Image and base-surface IDs, relative paths, split, class, severity, quality, box coordinates, and defect area in pixels |
-| `statistics.json` | Generation settings, split sizes, class counts, severity counts, and quality counts |
-| `examples.png` | Representative images and their ground-truth masks |
-
-Each base surface produces six images, one per category. The generator assigns
-the base surfaces to approximately 70% training, 15% validation, and 15% test before
-rendering the images. Every variation of a base surface stays in its assigned split.
-Each surface has one simulated low-quality image, with the category selected
-independently for each surface. Normal-quality images also vary in lighting, noise,
-and blur.
-
-Bounding boxes use pixel coordinates with an inclusive top-left and exclusive
-bottom-right corner. Clean images have empty box fields, zero defect area, and
-severity `none`. For defective images, `minor`, `moderate`, and `severe` reflect
-the simulated defect scale within each category. Low-quality annotations describe
-capture conditions. Masks mark the simulated defect footprint before global blur,
-and the manifest and masks are ground truth for training and evaluation.
-
-![Synthetic machined metal samples with their ground-truth masks](docs/dataset-examples.png)
-
-The default seed produces 840 training, 180 validation, and 180 test images.
-See the [default dataset statistics](docs/dataset-statistics.json) for the full breakdown.
-
-The renderer approximates surface texture and common visual defects under controlled
-conditions. Synthetic evaluation measures performance on this simulation. Real-world
-use would require representative production images and independent validation. The
-project is a simulation for portfolio and educational use.
-
-## Inspection and quality metrics
-
-PNG, JPEG, and WebP uploads must be 12 MiB or smaller, with side lengths between
-64 and 2,048 pixels. VisionInspect checks exposure, clipping, and sharpness,
-then applies residual luminance and color detection. The classifier uses
-gradients, texture, color contrast, and shape features from predicted regions.
-Poor captures require review before classification. A clear defect can fail on
-affected area, region count, or length. Length is measured in pixels after resizing.
-
-Pass, failure, and pending-review rates divide the latest recorded outcome
-counts by all inspections in the selected scope. First-pass yield divides initial
-passes by that same total. A human review preserves the original decision and
-updates the final outcome. Average processing time covers image preparation
-through the automated decision. Defect frequency counts inspections by predicted
-defect class. Multiple inspections of the same file each contribute to the totals.
-
-See the [detector comparison](docs/detector-validation.json),
-[segmentation results](docs/segmentation-test.json), and
-[classifier evaluation](docs/classifier-evaluation.json) for measured results.
-
-## Run the complete demo
+To generate a fresh dataset, train the classifiers, inspect three plates, record a simulated review,
+and export a CSV and PDF in one run, use a new output directory:
 
 ```bash
 python -m visioninspect.demo --output reports/demo
 ```
 
-Use a new output directory. The demo regenerates the default synthetic dataset,
-trains all three classifiers, inspects three representative images, and records one
-simulated human review. It stores the model, evaluation metrics, inspection
-database, CSV, and PDF report under the requested directory. The dashboard also
-exports the filtered history as CSV and PDF.
+## Architecture
+
+```mermaid
+flowchart TD
+    Input["Encoded product image"] --> Prepare["Validate, decode, and preprocess"]
+    Prepare --> Gate{"Capture quality"}
+    Gate -->|Unsuitable| Review["REVIEW_REQUIRED"]
+    Gate -->|Acceptable| Detect["Residual luminance and chroma detection"]
+    Detect --> Localize["Mask, contours, boxes, and measurements"]
+    Localize --> Predict["Extract features and predict category"]
+    Predict --> Decide["Assess severity and apply decision rules"]
+    Decide --> History["SQLite inspection history"]
+    Review --> History
+    History --> UI["Streamlit dashboard and quality analytics"]
+    History --> Reports["CSV and PDF exports"]
+    UI --> Human["Operator review"]
+    Human --> History
+```
+
+**Stack** Python 3.12, OpenCV Headless, NumPy, and Pillow for image processing, scikit-image and
+scikit-learn for features and classification, SQLite for persistence, Pandas and Plotly for
+analytics, Streamlit for the dashboard, ReportLab for PDF, and pytest, Ruff, and GitHub Actions
+for verification.
+
+## Dataset and vision pipeline
+
+The seed-42 dataset contains 1,200 color images at 256 × 256 pixels. The renderer builds 200 base
+surfaces with brushed texture, lighting variation, noise, and blur. Each base surface produces one
+variant in each of six classes, including a clean plate. One capture per base surface is
+intentionally blurred or underexposed. All variants of each base surface stay in the same split.
+
+| Split | Base surfaces | Images |
+| --- | ---: | ---: |
+| Training | 140 | 840 |
+| Validation | 30 | 180 |
+| Test | 30 | 180 |
+
+The generator writes color PNGs, binary PNG masks, and a CSV manifest with image ID, base
+surface ID, split, category, capture condition, severity, defect area, and an inclusive-top-left,
+exclusive-bottom-right bounding box. Clean images have zero mask area. The mask describes the
+simulated footprint before global blur. [Dataset statistics](docs/dataset-statistics.json) ·
+[Renderer examples](docs/dataset-examples.png)
+
+The application preserves the decoded original, resizes with the aspect ratio intact, and
+generates a lighting-normalized CLAHE view. The detector uses smoothed grayscale residuals and
+RGB chroma deviations. Morphological closing and minimum-area filtering retain connected regions.
+Predicted regions provide area, length, perimeter, and shape. HOG, local binary patterns, color
+contrast, and shape features feed the trained classifier. Model selection compared logistic
+regression, random forest, and SVM on validation macro F1. The chosen model was then measured on
+held-out captures. Inference consumes encoded image pixels only.
+
+## Inspection decisions
+
+- **PASS** requires acceptable capture quality, no localized anomaly, and a sufficiently clear
+  clean-class prediction.
+- **FAIL** requires a localized anomaly and a clear non-clean category that reaches an area,
+  length, or region-count limit. The defaults are 0.9% affected area, a 50-pixel length limit
+  or 32 pixels for cracks, and a four-region limit.
+- **REVIEW_REQUIRED** covers poor captures, low classifier margin, and ambiguous or small
+  localized anomalies. An operator can submit a final PASS or FAIL. SQLite retains the initial
+  decision and all review actions.
+
+Size measurements refer to pixels in the resized image. The classifier margin is an uncalibrated
+decision score. Final pass, failure, and pending-review rates use all selected inspections as their
+denominator. First-pass yield uses initial passes over the same total. Defect frequencies count
+inspections by predicted class. Repeat evaluations are retained and identified by a fingerprint.
+
+## Verified results
+
+On 150 normal held-out synthetic captures, the random forest reached 0.962 macro F1 and the
+detector reached 0.929 pixel IoU. Mean single-image latency was 58.46 ms, and batch processing
+with SQLite persistence reached 10.08 images/s. The decision rules agreed with the synthetic
+reference on 72.0% of normal captures and 52.7% with unseen texture. All 30 intentionally
+poor captures went to review.
+
+See the [benchmark report](benchmarks/README.md) and [raw measurements](benchmarks/results.json)
+for accuracy by capture condition and defect size, timing, memory, and model size. Earlier
+milestone data remains available for the [detector comparison](docs/detector-validation.json),
+[segmentation](docs/segmentation-test.json), and
+[classifier evaluation](docs/classifier-evaluation.json).
+
+```bash
+python -m pip check
+ruff check .
+ruff format --check .
+pytest -q
+```
+
+## Limitations
+
+The dataset and decision rubric are simulated. Performance on production cameras, parts, lighting,
+and defect populations requires separate data and validation. The pipeline assumes a consistent
+machined plate and can miss faint scratches and small defects, or mistake new surface textures
+for anomalies. Blur and exposure checks operate on the same resized capture used for detection.
+Metrics reflect this CPU, software environment, synthetic generator, and the selected thresholds.
+VisionInspect is a portfolio and educational application for simulated inspection.
+
+[Release notes](docs/release-v1.0.0.md) · [Résumé and interview notes](docs/portfolio.md) ·
+[Changelog](CHANGELOG.md)
