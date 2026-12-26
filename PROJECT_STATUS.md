@@ -1,14 +1,14 @@
 # Project status
 
-## v0.7.0 — Persistence and quality analytics
+## v0.8.0 — Streamlit inspection dashboard
 
-Added transactional SQLite inspection history, image fingerprints, localized defects, repeat inspection history, append-only manual review, UTC date and batch filters, and reconciled quality indicators.
+Added quality overview, single-image inspection, bounded batch processing, and history and review pages. Added representative samples, Plotly charts, decision filters, and CSV downloads.
 
-21 pytest tests passed. Verified persistent review revisions, repeat fingerprints, filtering, and reconciliation after reopening the database.
+22 pytest tests passed. Headless Chrome verified all four pages, a real image upload, batch CSV, human review persistence, history CSV, and updated overview metrics.
 
 ## Next milestone
 
-v0.8.0 adds the four-page Streamlit inspection dashboard.
+v0.9.0 adds PDF reports, GitHub Actions, and the full integration demonstration.
 
 ## Previous milestones
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.8.0
+
+- Added quality overview, single-image inspection, bounded batch processing, and history and review pages. Added representative samples, Plotly charts, decision filters, and CSV downloads.
+
 ## v0.7.0
 
 - Added transactional SQLite inspection history, image fingerprints, localized defects, repeat inspection history, append-only manual review, UTC date and batch filters, and reconciled quality indicators.

@@ -2,16 +2,28 @@
 
 *See Defects. Ensure Quality.*
 
-VisionInspect is a CPU-friendly visual quality inspection project for simulated machined
-metal plates. Version 0.1.0 generates the synthetic dataset and its ground-truth annotations.
+VisionInspect is a CPU-friendly visual quality inspection application for simulated machined
+metal plates. It locates and classifies visible defects and records PASS, FAIL, or
+REVIEW_REQUIRED decisions in a local inspection history.
 
 ## Generate the dataset
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e '.[dev]'
+python -m pip install -e '.[dev,inspection]'
 visioninspect-generate
+python -m visioninspect.classification --metrics models/evaluation.json
+streamlit run src/visioninspect/dashboard.py
+```
+
+The dashboard includes sample plates, single-image and batch inspections, outcome
+analytics, and a human review queue. The classifier defaults to
+`models/champion.joblib` and the database to `data/inspections.sqlite3`. Set
+`VISIONINSPECT_MODEL` or `VISIONINSPECT_DATABASE` to use another local path.
+Choose trusted model artifacts when configuring a model path.
+
+```bash
 ruff check .
 ruff format --check .
 pytest
@@ -23,7 +35,6 @@ The default run writes 1,200 pairs of 256 × 256 PNG images and masks to
 Use a fresh output directory for each run. The same seed, settings, and software
 environment reproduce the same image and mask bytes, manifest, statistics, and preview.
 Use `--seed` to select a different dataset.
-Dependencies for upcoming inspection features are pinned in the optional `inspection` extra.
 
 ## Dataset layout
 
@@ -58,3 +69,23 @@ The renderer approximates surface texture and common visual defects under contro
 conditions. Synthetic evaluation measures performance on this simulation. Real-world
 use would require representative production images and independent validation. The
 project is a simulation for portfolio and educational use.
+
+## Inspection and quality metrics
+
+PNG, JPEG, and WebP uploads must be 12 MiB or smaller, with side lengths between
+64 and 2,048 pixels. VisionInspect checks exposure, clipping, and sharpness,
+then applies residual luminance and color detection. The classifier uses
+gradients, texture, color contrast, and shape features from predicted regions.
+Poor captures require review before classification. A clear defect can fail on
+affected area, region count, or length. Length is measured in pixels after resizing.
+
+Pass, failure, and pending-review rates divide the latest recorded outcome
+counts by all inspections in the selected scope. First-pass yield divides initial
+passes by that same total. A human review preserves the original decision and
+updates the final outcome. Average processing time covers image preparation
+through the automated decision. Defect frequency counts inspections by predicted
+defect class. Multiple inspections of the same file each contribute to the totals.
+
+See the [detector comparison](docs/detector-validation.json),
+[segmentation results](docs/segmentation-test.json), and
+[classifier evaluation](docs/classifier-evaluation.json) for measured results.
