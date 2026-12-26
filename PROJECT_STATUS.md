@@ -1,14 +1,14 @@
 # Project status
 
-## v0.4.0 — Segmentation and localization
+## v0.5.0 — Defect classification
 
-Added connected regions, bounded boxes, contour overlays, areas, lengths, affected fractions, and a four-panel inspection example. Defined empty-mask scoring and evaluated the locked detector on the held-out test split.
+Added HOG, local binary pattern, contrast, and shape features from image pixels and predicted regions. Compared logistic regression, random forest, and SVM. Serialized the validation winner as a trusted local model.
 
-16 pytest tests passed. Across all 180 test captures, pixel micro IoU was 0.900, Dice 0.947, precision 0.940, and recall 0.955. No predicted regions on 30 clean captures. See docs/segmentation-test.json.
+17 pytest tests passed. Random forest had 0.981 validation macro F1 and 0.962 held-out test macro F1. Scratch recall was 0.808. Metrics are for normal synthetic captures and include per-class scores, confusion matrices, and timings.
 
 ## Next milestone
 
-v0.5.0 trains and compares defect classifiers.
+v0.6.0 adds configurable inspection decisions.
 
 ## Previous milestones
 

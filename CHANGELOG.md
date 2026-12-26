@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.5.0
+
+- Added HOG, local binary pattern, contrast, and shape features from image pixels and predicted regions. Compared logistic regression, random forest, and SVM. Serialized the validation winner as a trusted local model.
+
 ## v0.4.0
 
 - Added connected regions, bounded boxes, contour overlays, areas, lengths, affected fractions, and a four-panel inspection example. Defined empty-mask scoring and evaluated the locked detector on the held-out test split.

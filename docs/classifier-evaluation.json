@@ -1,0 +1,343 @@
+{
+  "cohort": "normal synthetic captures",
+  "class_order": [
+    "clean",
+    "scratch",
+    "crack",
+    "pit",
+    "contamination",
+    "discoloration"
+  ],
+  "training_images": 700,
+  "validation": {
+    "logistic_regression": {
+      "training_seconds": 0.18766600199887762,
+      "images": 150,
+      "accuracy": 0.9533333333333334,
+      "balanced_accuracy": 0.9574786324786326,
+      "macro_f1": 0.9554256061830394,
+      "precision_by_class": {
+        "clean": 0.9285714285714286,
+        "scratch": 0.8461538461538461,
+        "crack": 1.0,
+        "pit": 0.9523809523809523,
+        "contamination": 1.0,
+        "discoloration": 1.0
+      },
+      "recall_by_class": {
+        "clean": 0.8666666666666667,
+        "scratch": 0.9166666666666666,
+        "crack": 1.0,
+        "pit": 1.0,
+        "contamination": 0.9615384615384616,
+        "discoloration": 1.0
+      },
+      "support_by_class": {
+        "clean": 30,
+        "scratch": 24,
+        "crack": 24,
+        "pit": 20,
+        "contamination": 26,
+        "discoloration": 26
+      },
+      "confusion_matrix": [
+        [
+          26,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          22,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          24,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          25,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          26
+        ]
+      ],
+      "mean_batch_prediction_ms_per_image": 0.007251459998466696
+    },
+    "random_forest": {
+      "training_seconds": 0.9742801479951595,
+      "images": 150,
+      "accuracy": 0.98,
+      "balanced_accuracy": 0.9791666666666666,
+      "macro_f1": 0.980952380952381,
+      "precision_by_class": {
+        "clean": 0.9090909090909091,
+        "scratch": 1.0,
+        "crack": 1.0,
+        "pit": 1.0,
+        "contamination": 1.0,
+        "discoloration": 1.0
+      },
+      "recall_by_class": {
+        "clean": 1.0,
+        "scratch": 0.875,
+        "crack": 1.0,
+        "pit": 1.0,
+        "contamination": 1.0,
+        "discoloration": 1.0
+      },
+      "support_by_class": {
+        "clean": 30,
+        "scratch": 24,
+        "crack": 24,
+        "pit": 20,
+        "contamination": 26,
+        "discoloration": 26
+      },
+      "confusion_matrix": [
+        [
+          30,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          21,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          24,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          26,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          26
+        ]
+      ],
+      "mean_batch_prediction_ms_per_image": 0.08022400666959584
+    },
+    "support_vector_machine": {
+      "training_seconds": 0.10962338699755492,
+      "images": 150,
+      "accuracy": 0.9733333333333334,
+      "balanced_accuracy": 0.9727564102564102,
+      "macro_f1": 0.9736193664457652,
+      "precision_by_class": {
+        "clean": 0.9090909090909091,
+        "scratch": 1.0,
+        "crack": 1.0,
+        "pit": 0.9523809523809523,
+        "contamination": 1.0,
+        "discoloration": 1.0
+      },
+      "recall_by_class": {
+        "clean": 1.0,
+        "scratch": 0.875,
+        "crack": 1.0,
+        "pit": 1.0,
+        "contamination": 0.9615384615384616,
+        "discoloration": 1.0
+      },
+      "support_by_class": {
+        "clean": 30,
+        "scratch": 24,
+        "crack": 24,
+        "pit": 20,
+        "contamination": 26,
+        "discoloration": 26
+      },
+      "confusion_matrix": [
+        [
+          30,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          21,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          24,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          25,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          26
+        ]
+      ],
+      "mean_batch_prediction_ms_per_image": 0.24501768663564386
+    }
+  },
+  "champion": "random_forest",
+  "model_version": "random_forest-44e44a421d47",
+  "test": {
+    "images": 150,
+    "accuracy": 0.9666666666666667,
+    "balanced_accuracy": 0.967948717948718,
+    "macro_f1": 0.9619443002940669,
+    "precision_by_class": {
+      "clean": 0.782608695652174,
+      "scratch": 1.0,
+      "crack": 1.0,
+      "pit": 1.0,
+      "contamination": 1.0,
+      "discoloration": 1.0
+    },
+    "recall_by_class": {
+      "clean": 1.0,
+      "scratch": 0.8076923076923077,
+      "crack": 1.0,
+      "pit": 1.0,
+      "contamination": 1.0,
+      "discoloration": 1.0
+    },
+    "support_by_class": {
+      "clean": 18,
+      "scratch": 26,
+      "crack": 25,
+      "pit": 29,
+      "contamination": 26,
+      "discoloration": 26
+    },
+    "confusion_matrix": [
+      [
+        18,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        21,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        25,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        29,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        26,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        26
+      ]
+    ],
+    "mean_batch_prediction_ms_per_image": 0.07582891334701951
+  }
+}
